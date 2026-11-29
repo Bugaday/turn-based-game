@@ -8,6 +8,7 @@ var faction : String
 var weapons_available : Array[Weapon]
 var weapon_current : Weapon
 var character_blackboard_ : BlackboardCharacter = BlackboardCharacter.new()
+var blackboard_considerations : BlackboardConsiderations = BlackboardConsiderations.new()
 
 @export var char_sprite : Sprite2D
 @export var base_stats : CharacterData

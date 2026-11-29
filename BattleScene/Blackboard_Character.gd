@@ -1,3 +1,5 @@
 extends Blackboard
 
 class_name BlackboardCharacter
+
+enum character_considerations{ENEMIESINRANGE,CLOSESTENEMY}

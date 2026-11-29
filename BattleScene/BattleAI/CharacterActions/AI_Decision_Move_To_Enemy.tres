@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="AIDecision" format=3 uid="uid://4x2ys280lwlf"]
+
+[ext_resource type="Script" uid="uid://dwyyx3luorjdw" path="res://BattleScene/BattleAI/Consideration.gd" id="1_p4doe"]
+[ext_resource type="Resource" uid="uid://bqqyh6yhthqas" path="res://BattleScene/BattleAI/Consideration_Enemies_in_Range.tres" id="2_pey70"]
+[ext_resource type="Script" uid="uid://cuplyb8ye8qqc" path="res://BattleScene/BattleAI/CharacterActions/AI_Decision.gd" id="3_7w5em"]
+
+[resource]
+script = ExtResource("3_7w5em")
+considerations = Array[ExtResource("1_p4doe")]([ExtResource("2_pey70")])
+metadata/_custom_type_script = "uid://cuplyb8ye8qqc"

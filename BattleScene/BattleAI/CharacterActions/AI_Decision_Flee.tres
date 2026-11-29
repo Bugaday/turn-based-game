@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="AIDecision" format=3 uid="uid://udd045l7pu4i"]
+
+[ext_resource type="Script" uid="uid://c1wjka6wnbdb5" path="res://BattleScene/BattleAI/ResponseCurve.gd" id="1_6f8ff"]
+[ext_resource type="Script" uid="uid://cuplyb8ye8qqc" path="res://BattleScene/BattleAI/CharacterActions/AI_Decision.gd" id="2_uyuh8"]
+
+[resource]
+script = ExtResource("2_uyuh8")
+metadata/_custom_type_script = "uid://cuplyb8ye8qqc"

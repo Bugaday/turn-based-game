@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Consideration" format=3 uid="uid://bqqyh6yhthqas"]
+
+[ext_resource type="Script" uid="uid://dwyyx3luorjdw" path="res://BattleScene/BattleAI/Consideration.gd" id="2_62vbq"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("2_62vbq")
+metadata/_custom_type_script = "uid://dwyyx3luorjdw"

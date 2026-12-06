@@ -1,10 +1,31 @@
 [gd_resource type="Resource" script_class="AIDecision" format=3 uid="uid://4x2ys280lwlf"]
 
-[ext_resource type="Script" uid="uid://dwyyx3luorjdw" path="res://BattleScene/BattleAI/Consideration.gd" id="1_p4doe"]
-[ext_resource type="Resource" uid="uid://bqqyh6yhthqas" path="res://BattleScene/BattleAI/Consideration_Enemies_in_Range.tres" id="2_pey70"]
+[ext_resource type="Script" uid="uid://q5crdixh6b87" path="res://BattleScene/BattleData/Action_Command_Move.gd" id="1_orfnx"]
+[ext_resource type="Script" uid="uid://b2gv6sbkyp5ka" path="res://BattleScene/BattleAI/Consideration_Entry.gd" id="1_yc4cp"]
 [ext_resource type="Script" uid="uid://cuplyb8ye8qqc" path="res://BattleScene/BattleAI/CharacterActions/AI_Decision.gd" id="3_7w5em"]
+[ext_resource type="Script" uid="uid://bikmcbxk5vlj8" path="res://BattleScene/BattleAI/Consideration_Enemies_In_Range.gd" id="3_orfnx"]
+
+[sub_resource type="Resource" id="Resource_slfa7"]
+script = ExtResource("1_orfnx")
+metadata/_custom_type_script = "uid://q5crdixh6b87"
+
+[sub_resource type="Resource" id="Resource_t3wha"]
+script = ExtResource("3_orfnx")
+metadata/_custom_type_script = "uid://bikmcbxk5vlj8"
+
+[sub_resource type="Curve" id="Curve_pey70"]
+_data = [Vector2(0, 1), 0.0, 0.09238275, 0, 0, Vector2(1, 0), -2.0, 0.0, 0, 0]
+point_count = 2
+metadata/_snap_enabled = true
+
+[sub_resource type="Resource" id="Resource_orfnx"]
+script = ExtResource("1_yc4cp")
+consideration = SubResource("Resource_t3wha")
+curve = SubResource("Curve_pey70")
+metadata/_custom_type_script = "uid://b2gv6sbkyp5ka"
 
 [resource]
 script = ExtResource("3_7w5em")
-considerations = Array[ExtResource("1_p4doe")]([ExtResource("2_pey70")])
+action = SubResource("Resource_slfa7")
+consideration_entries = Array[ExtResource("1_yc4cp")]([SubResource("Resource_orfnx")])
 metadata/_custom_type_script = "uid://cuplyb8ye8qqc"

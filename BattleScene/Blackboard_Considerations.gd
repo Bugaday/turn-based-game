@@ -2,7 +2,7 @@ extends Blackboard
 
 class_name BlackboardConsiderations
 
-enum ConsiderationKey{ENEMIESINRANGE=0,CLOSESTENEMY=1,MYHEALTH=2}
+enum ConsiderationKey{ENEMIES_IN_RANGE=0,CLOSEST_ENEMY=1,MY_HEALTH=2}
 
 func get_float(k:ConsiderationKey,default:=0.0)->float:
 	var v = local_data.get(k)

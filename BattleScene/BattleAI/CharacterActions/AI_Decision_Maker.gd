@@ -4,22 +4,18 @@ class_name AIDecisionMaker
 
 
 static func make_decision(unit:Character,battle_scene:SceneBattle) -> AIDecision:
+	var context : AIContext = AIContext.create(unit,battle_scene)
 	var decision_scores : Dictionary[AIDecision,float]
 	#Set scores in dictionary
 	for decision in unit.available_decisions:
 		if decision:
-			if decision.get_action_points_required(unit,battle_scene) > unit.action_points_current:
-				var className : String = decision.get_script().get_global_name()
-				UIBattle.game_log.log(unit.character_name + " does not have enough action points in " + className)
-				decision_scores[decision] = 0.0
-			else:
-				decision_scores[decision] = decision.get_score(unit,battle_scene)
-	#UIBattle.game_log.log("Score is: " + str(get_highest_scoring_action(decision_scores)))
+			decision_scores[decision] = decision.get_score(context)			
+
 	return get_highest_scoring_action(decision_scores)
 
 
 static func get_highest_scoring_action(decision_scores : Dictionary[AIDecision,float]) -> AIDecision:
-	var highest_scoring_decision : AIDecision
+	var highest_scoring_decision : AIDecision 
 	var highest_value : float = -INF
 	for decision in decision_scores:
 		var current_score = decision_scores[decision]

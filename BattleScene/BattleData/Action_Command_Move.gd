@@ -18,8 +18,8 @@ func _init() -> void:
 	action_verb = "Moving"
 
 #When choosing an action via either the player, or AI
-func on_action_activated(unit:Character):
-	super(unit)
+func on_action_activated(req:ActionRequest):
+	super(req)
 	choosing_destination = true
 	if b_is_player_:
 		move_path_ = battle_scene_.path_finder.get_path_from_char(source_char.position,battle_scene_.get_global_mouse_position(),true)

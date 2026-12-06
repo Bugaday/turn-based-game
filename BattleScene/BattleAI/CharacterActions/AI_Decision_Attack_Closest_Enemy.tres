@@ -1,8 +1,12 @@
 [gd_resource type="Resource" script_class="AIDecision" format=3 uid="uid://ceh6na47lepxs"]
 
 [ext_resource type="Script" uid="uid://b2gv6sbkyp5ka" path="res://BattleScene/BattleAI/Consideration_Entry.gd" id="1_h4l3y"]
-[ext_resource type="Resource" uid="uid://bqqyh6yhthqas" path="res://BattleScene/BattleAI/Consideration_Enemies_in_Range.tres" id="2_h4l3y"]
+[ext_resource type="Script" uid="uid://c1jja4d3rguf2" path="res://BattleScene/BattleAI/Consideration_Attack_Closest_Enemy.gd" id="2_h4l3y"]
 [ext_resource type="Script" uid="uid://cuplyb8ye8qqc" path="res://BattleScene/BattleAI/CharacterActions/AI_Decision.gd" id="3_e7ok4"]
+
+[sub_resource type="Resource" id="Resource_656ra"]
+script = ExtResource("2_h4l3y")
+metadata/_custom_type_script = "uid://c1jja4d3rguf2"
 
 [sub_resource type="Curve" id="Curve_e7ok4"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
@@ -12,12 +16,11 @@ metadata/_snap_count = 4
 
 [sub_resource type="Resource" id="Resource_ykklh"]
 script = ExtResource("1_h4l3y")
-consideration = ExtResource("2_h4l3y")
+consideration = SubResource("Resource_656ra")
 curve = SubResource("Curve_e7ok4")
 metadata/_custom_type_script = "uid://b2gv6sbkyp5ka"
 
 [resource]
 script = ExtResource("3_e7ok4")
-considerations = Array[int]([0])
 consideration_entries = Array[ExtResource("1_h4l3y")]([SubResource("Resource_ykklh")])
 metadata/_custom_type_script = "uid://cuplyb8ye8qqc"

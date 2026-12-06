@@ -4,6 +4,7 @@ class_name ActionCommand
 
 signal action_finished()
 
+@export_flags("Position","Target") var requires := 0
 var action_name : String = "Unnamed Action"
 var action_verb : String
 var action_location_ : Vector2
@@ -12,9 +13,9 @@ var b_is_player_ : bool = false
 var battle_scene_ : SceneBattle
 
 
-func on_action_activated(unit:Character):
-	source_char = unit
-	if unit.faction == "Player":
+func on_action_activated(req:ActionRequest):
+	source_char = req.actor
+	if source_char.faction == "Player":
 		b_is_player_ = true
 	else:
 		b_is_player_ = false

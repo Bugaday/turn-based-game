@@ -1,7 +1,7 @@
 class_name ActionRequest extends RefCounted
 
 
-var action : ActionCommand
+var action : ActionDefinition
 var actor : Character
 var target : Character
 var position : Vector2

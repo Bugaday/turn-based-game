@@ -113,9 +113,10 @@ func start_new_ai_action():
 	if decision_chosen == null:
 		finish_ai_unit_turn()
 	else:
-		var action_chosen = decision_chosen.get_action(battle_data.active_character,self)
-		action_chosen.on_action_activated(battle_data.active_character)
-		command_processor.add_action(action_chosen)
+		#var action_requested = decision_chosen.get_action(battle_data.active_character,self)
+		var action_requested : ActionRequest = decision_chosen.get_action_request(battle_data.active_character,self)
+		action_requested.on_action_activated(battle_data.active_character)
+		command_processor.add_action(action_requested)
 
 
 func command_queue_finished():

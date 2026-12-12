@@ -9,6 +9,10 @@ var target : Character
 func _init() -> void:
 	action_name = "Attack"
 	action_verb = "Attacking"
+	
+	
+func on_action_activated(req:ActionRequest):
+	target = req.target
 
 
 func start_action():

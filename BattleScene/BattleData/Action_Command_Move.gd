@@ -16,6 +16,8 @@ var choosing_destination : bool = true
 func _init() -> void:
 	action_name = "Move"
 	action_verb = "Moving"
+	
+
 
 #When choosing an action via either the player, or AI
 func on_action_activated(req:ActionRequest):
@@ -145,3 +147,5 @@ func calc_action_point_cost()->int:
 			return total_cost
 	
 	return total_cost
+	
+	

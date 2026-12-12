@@ -3,12 +3,16 @@ extends AIDecision
 class_name AIDecisionMoveToEnemy
 
 
-func get_action(unit:Character,battle_scene:SceneBattle)->ActionRequest:
-	var closest_enemy : Character = unit.character_blackboard_.get_value("Closest_Enemy")
-	var move_action : ActionCommand = battle_scene.battle_data.all_character_actions[unit.action_names[BattleData.ACTION_KEY.MOVE]]
-	move_action.action_location_ = closest_enemy.position
-	return move_action
+func get_action_request(unit:Character,battle_scene:SceneBattle)->ActionRequest:
+	var new_action_request = ActionRequest.new()
+	new_action_request.action = ActionCommandMove
+	new_action_request.actor = unit
+	new_action_request.position = get_closest_enemy_with_path(unit,battle_scene)
+	return new_action_request
 
+func get_closest_enemy_with_path(unit:Character,battle_scene:SceneBattle)->Vector2:
+	var closest_enemy : Character = unit.character_blackboard_.get_value("Closest_Enemy")
+	return closest_enemy.position
 
 
 	#var enemies_in_range : Array[Character] = battle_scene.battle_data.ai_registry.unit_blackboards[unit].get_value("Enemies_in_Range")

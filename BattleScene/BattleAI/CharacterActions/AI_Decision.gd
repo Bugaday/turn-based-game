@@ -1,11 +1,11 @@
 @abstract
 class_name AIDecision extends Resource
 
-
+@export var action : ActionCommand
 @export var consideration_entries : Array[ConsiderationEntry]
 
 
-#@abstract func get_action(unit:Character,battle_scene:SceneBattle)->ActionRequest
+@abstract func get_action_request(unit:Character,battle_scene:SceneBattle)->ActionRequest
 
 
 func get_score(context:AIContext) -> float:
